@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartHire AI - All in One</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .hero-section {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .skills-section {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .skill-tag {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .missing-skill {
+            background: var(--warning-color);
+        }
+
+        .highlighted-resume {
+            background: var(--bg-color);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            line-height: 1.5;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .improvements-list {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .improvements-list ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .improvements-list li {
+            margin-bottom: 0.75rem;
+            line-height: 1.6;
+        }
+
+        .job-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .job-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .job-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+        }
+
+        .job-company {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .match-score {
+            background: var(--success-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .job-description {
+            margin-bottom: 1rem;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .resume-output {
+            background: var(--bg-color);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            line-height: 1.5;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .resume-score {
+            display: inline-block;
+            background: var(--success-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-left: 1rem;
+        }
+
+        .ai-tips {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .ai-tips h3 {
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+
+        .ai-tips ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .ai-tips li {
+            margin-bottom: 0.25rem;
+            color: #78350f;
+        }
+    </style>
+</head>
+<body>
+    <button id="theme-toggle" class="theme-toggle" title="Toggle Dark Mode">🌙</button>
+
+    <header>
+        <div class="container">
+            <h1>🤖 SmartHire AI</h1>
+            <p>All-in-one resume builder and job matching platform</p>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="home">🏠 Home</button>
+            <button class="tab-btn" data-tab="resume">📝 Resume Builder</button>
+            <button class="tab-btn" data-tab="improve">🤖 Resume Improver</button>
+            <button class="tab-btn" data-tab="jobs">🎯 Job Matcher</button>
+        </div>
+
+        <!-- HOME TAB -->
+        <div class="tab-content active" id="home">
+            <div class="hero-section">
+                <h2>Welcome to SmartHire AI</h2>
+                <p style="font-size: 1.1rem; margin: 1rem 0;">Create professional resumes, get AI-powered suggestions, and find job opportunities that match your skills. All in one place!</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-card-icon">📝</div>
+                    <h3>Resume Builder</h3>
+                    <p>Generate professional resumes with AI formatting and suggestions</p>
+                    <button class="btn" onclick="switchTab('resume')" style="margin-top: 1rem;">Get Started</button>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-card-icon">🤖</div>
+                    <h3>Resume Improver</h3>
+                    <p>Get personalized suggestions to enhance your resume content</p>
+                    <button class="btn" onclick="switchTab('improve')" style="margin-top: 1rem;">Improve Now</button>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-card-icon">🎯</div>
+                    <h3>Job Matcher</h3>
+                    <p>Find jobs based on your skills with match scoring</p>
+                    <button class="btn" onclick="switchTab('jobs')" style="margin-top: 1rem;">Find Jobs</button>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 2rem;">
+                <h3>How It Works</h3>
+                <ol style="margin: 1rem 0 0 1.5rem; line-height: 1.8;">
+                    <li><strong>Build:</strong> Use our Resume Builder to create a structured resume</li>
+                    <li><strong>Improve:</strong> Paste your resume to get AI-powered improvement suggestions</li>
+                    <li><strong>Match:</strong> Enter your skills to find matching job opportunities</li>
+                    <li><strong>Download:</strong> Download your resume and apply to jobs</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- RESUME BUILDER TAB -->
+        <div class="tab-content" id="resume">
+            <div class="card">
+                <h2>📝 Resume Builder</h2>
+                <p>Enter your information below to generate a professional resume</p>
+                <form id="resume-form">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" required placeholder="e.g., John Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" required placeholder="e.g., john@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="e.g., +1 (555) 123-4567">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="skills">Skills *</label>
+                        <textarea id="skills" required rows="3" placeholder="List your skills (comma-separated)
+e.g., JavaScript, React, Node.js, Python, SQL"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="experience">Work Experience *</label>
+                        <textarea id="experience" required rows="4" placeholder="Describe your work experience
+e.g., Senior Developer at Tech Corp (2020-Present)
+- Led team of 5 developers
+- Built scalable web applications
+- Improved performance by 40%"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="education">Education *</label>
+                        <textarea id="education" required rows="3" placeholder="List your education
+e.g., Bachelor's in Computer Science
+XYZ University, 2016-2020
+GPA: 3.8/4.0"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn" id="generate-btn" data-original-text="✨ Generate Resume">
+                        ✨ Generate Resume
+                    </button>
+                </form>
+            </div>
+
+            <div id="results-section" style="display: none;">
+                <div class="card">
+                    <h2>Your Generated Resume <span id="resume-score" class="resume-score"></span></h2>
+                    <div id="resume-output" class="resume-output"></div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+                        <button class="btn" id="download-btn">📥 Download Resume</button>
+                        <button class="btn btn-secondary" onclick="switchTab('improve')">🤖 Improve Resume</button>
+                        <button class="btn btn-secondary" onclick="switchTab('jobs')">🎯 Find Jobs</button>
+                    </div>
+                </div>
+
+                <div class="ai-tips">
+                    <h3>🧠 AI Tips</h3>
+                    <ul id="ai-tips-list">
+                        <!-- Tips will be populated here -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESUME IMPROVER TAB -->
+        <div class="tab-content" id="improve">
+            <div class="card">
+                <h2>🤖 Resume Improver</h2>
+                <p>Copy and paste your resume content below to get personalized improvement suggestions.</p>
+
+                <form id="improve-form">
+                    <div class="form-group">
+                        <label for="resume-text">Resume Text *</label>
+                        <textarea id="resume-text" required rows="10" placeholder="Paste your resume here...
+
+Example:
+John Doe
+john@example.com | (555) 123-4567
+
+PROFESSIONAL SUMMARY
+Experienced software developer with 5+ years...
+
+SKILLS
+JavaScript, React, Node.js, Python...
+
+EXPERIENCE
+Senior Developer at Tech Corp (2020-Present)
+- Led development of web applications...
+
+EDUCATION
+Bachelor's in Computer Science
+XYZ University, 2016-2020"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn" id="improve-btn" data-original-text="✨ Get Suggestions">
+                        ✨ Get Suggestions
+                    </button>
+                </form>
+            </div>
+
+            <div id="improve-results-section" style="display: none;">
+                <div class="improvements-list">
+                    <h2>📋 Improvement Suggestions</h2>
+                    <p>Found <span id="improvements-count">0</span> areas for improvement:</p>
+                    <ul id="suggestions-list">
+                        <!-- Suggestions will be populated here -->
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h2>🔍 Highlighted Resume</h2>
+                    <p>Key skills and important sections are highlighted:</p>
+                    <div id="highlighted-resume" class="highlighted-resume">
+                        <!-- Highlighted resume will be shown here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- JOB MATCHER TAB -->
+        <div class="tab-content" id="jobs">
+            <div class="card">
+                <h2>🎯 Job Matcher</h2>
+                <p>List your technical skills and we'll find matching job opportunities.</p>
+
+                <form id="jobs-form">
+                    <div class="form-group">
+                        <label for="skills-jobs">Your Skills *</label>
+                        <textarea id="skills-jobs" required rows="4" placeholder="List your skills (comma-separated)
+e.g., JavaScript, React, Node.js, Python, SQL, HTML, CSS, Git
+
+The more skills you list, the better the matching will be!"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn" id="match-btn" data-original-text="🔍 Find Jobs">
+                        🔍 Find Jobs
+                    </button>
+                </form>
+            </div>
+
+            <div id="jobs-results-section" style="display: none;">
+                <div class="card">
+                    <h2>🎯 Matching Jobs</h2>
+                    <p id="results-summary">Found 0 matching jobs based on your skills.</p>
+
+                    <div id="jobs-list" class="jobs-list">
+                        <!-- Job results will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 SmartHire AI - Professional Resume Builder</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Tab switching functionality
+        function switchTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Remove active from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected tab
+            const selectedTab = document.getElementById(tabName);
+            if (selectedTab) {
+                selectedTab.classList.add('active');
+                
+                // Activate corresponding button
+                const selectedBtn = document.querySelector(`[data-tab="${tabName}"]`);
+                if (selectedBtn) {
+                    selectedBtn.classList.add('active');
+                }
+            }
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Tab button event listeners
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabName = btn.getAttribute('data-tab');
+                switchTab(tabName);
+            });
+        });
+
+        // Resume Builder functionality
+        document.getElementById('resume-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const generateBtn = document.getElementById('generate-btn');
+            setLoading(generateBtn, true);
+
+            try {
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    skills: document.getElementById('skills').value,
+                    experience: document.getElementById('experience').value,
+                    education: document.getElementById('education').value,
+                };
+
+                const result = await apiRequest('/generate-resume', formData);
+
+                // Display results
+                document.getElementById('resume-output').textContent = result.resume;
+                document.getElementById('resume-score').textContent = `${result.score}%`;
+                document.getElementById('results-section').style.display = 'block';
+
+                // Display AI tips
+                const tipsList = document.getElementById('ai-tips-list');
+                tipsList.innerHTML = '';
+                result.tips.forEach(tip => {
+                    const li = document.createElement('li');
+                    li.textContent = tip;
+                    tipsList.appendChild(li);
+                });
+
+                // Scroll to results
+                document.getElementById('results-section').scrollIntoView({ behavior: 'smooth' });
+
+                showMessage('Resume generated successfully!', 'success');
+
+            } catch (error) {
+                showMessage(error.message, 'error');
+            } finally {
+                setLoading(generateBtn, false);
+            }
+        });
+
+        // Download functionality
+        document.getElementById('download-btn').addEventListener('click', () => {
+            const resumeText = document.getElementById('resume-output').textContent;
+            const name = document.getElementById('name').value || 'resume';
+            downloadText(resumeText, `${name.replace(/\s+/g, '_')}_resume.txt`);
+            showMessage('Resume downloaded successfully!', 'success');
+        });
+
+        // Resume Improver functionality
+        document.getElementById('improve-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const improveBtn = document.getElementById('improve-btn');
+            setLoading(improveBtn, true);
+
+            try {
+                const resumeText = document.getElementById('resume-text').value;
+
+                const result = await apiRequest('/improve-resume', { resumeText });
+
+                // Display suggestions
+                const suggestionsList = document.getElementById('suggestions-list');
+                suggestionsList.innerHTML = '';
+                result.suggestions.forEach(suggestion => {
+                    const li = document.createElement('li');
+                    li.textContent = suggestion;
+                    suggestionsList.appendChild(li);
+                });
+
+                // Update count
+                document.getElementById('improvements-count').textContent = result.improvements;
+
+                // Display highlighted resume
+                document.getElementById('highlighted-resume').innerHTML = result.highlightedResume;
+
+                // Show results
+                document.getElementById('improve-results-section').style.display = 'block';
+
+                // Scroll to results
+                document.getElementById('improve-results-section').scrollIntoView({ behavior: 'smooth' });
+
+                showMessage(`Found ${result.improvements} improvement suggestions!`, 'success');
+
+            } catch (error) {
+                showMessage(error.message, 'error');
+            } finally {
+                setLoading(improveBtn, false);
+            }
+        });
+
+        // Job Matcher functionality
+        document.getElementById('jobs-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const matchBtn = document.getElementById('match-btn');
+            setLoading(matchBtn, true);
+
+            try {
+                const skills = document.getElementById('skills-jobs').value;
+
+                const result = await apiRequest('/match-jobs', { skills });
+
+                // Display results summary
+                document.getElementById('results-summary').textContent =
+                    `Found ${result.jobs.length} matching job${result.jobs.length !== 1 ? 's' : ''} based on your skills.`;
+
+                // Display jobs
+                const jobsList = document.getElementById('jobs-list');
+                jobsList.innerHTML = '';
+
+                if (result.jobs.length === 0) {
+                    jobsList.innerHTML = '<p style="text-align: center; color: var(--text-color);">No matching jobs found. Try adding more skills or different keywords.</p>';
+                } else {
+                    result.jobs.forEach(job => {
+                        const jobCard = document.createElement('div');
+                        jobCard.className = 'job-card';
+
+                        jobCard.innerHTML = `
+                            <div class="job-header">
+                                <div>
+                                    <div class="job-title">${job.title}</div>
+                                    <div class="job-company">${job.company}</div>
+                                </div>
+                                <div class="match-score">${job.matchScore}% Match</div>
+                            </div>
+
+                            <div class="job-description">${job.description}</div>
+
+                            <div class="skills-section">
+                                <strong>📌 Required Skills:</strong>
+                                ${job.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                            </div>
+
+                            ${job.matchedSkills.length > 0 ? `
+                            <div class="skills-section">
+                                <strong>✅ Your Matching Skills:</strong>
+                                ${job.matchedSkills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                            </div>
+                            ` : ''}
+
+                            ${job.missingSkills.length > 0 ? `
+                            <div class="skills-section">
+                                <strong>🎓 Skills to Learn:</strong>
+                                ${job.missingSkills.map(skill => `<span class="skill-tag missing-skill">${skill}</span>`).join('')}
+                            </div>
+                            ` : ''}
+
+                            <div style="margin-top: 1rem;">
+                                ${job.salary ? `<p><strong>💰 Salary:</strong> ${job.salary}</p>` : ''}
+                                ${job.location ? `<p><strong>📍 Location:</strong> ${job.location}</p>` : ''}
+                            </div>
+
+                            <button class="btn" style="margin-top: 1rem;" onclick="alert('Application feature coming soon!')">Apply Now</button>
+                        `;
+
+                        jobsList.appendChild(jobCard);
+                    });
+                }
+
+                // Show results
+                document.getElementById('jobs-results-section').style.display = 'block';
+
+                // Scroll to results
+                document.getElementById('jobs-results-section').scrollIntoView({ behavior: 'smooth' });
+
+                showMessage(`Found ${result.jobs.length} matching jobs!`, 'success');
+
+            } catch (error) {
+                showMessage(error.message, 'error');
+            } finally {
+                setLoading(matchBtn, false);
+            }
+        });
+
+        // Initialize theme on load
+        document.addEventListener('DOMContentLoaded', () => {
+            initThemeToggle();
+        });
+    </script>
+</body>
+</html>

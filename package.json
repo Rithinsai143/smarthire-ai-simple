@@ -1,0 +1,17 @@
+{
+  "name": "smarthire-ai-simple",
+  "version": "1.0.0",
+  "description": "Simple SmartHire AI with HTML frontend and Node.js backend",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "keywords": ["resume", "ai", "job-matching", "simple"],
+  "author": "",
+  "license": "MIT"
+}

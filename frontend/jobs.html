@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Matcher - SmartHire AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="theme-toggle" class="theme-toggle" title="Toggle Dark Mode">🌙</button>
+
+    <header>
+        <div class="container">
+            <h1>🎯 Job Matcher</h1>
+            <p>Find job opportunities that match your skills</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="resume.html">Resume Builder</a></li>
+                <li><a href="improve.html">Resume Improver</a></li>
+                <li><a href="jobs.html">Job Matcher</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container main-content">
+        <div class="card">
+            <h2>Enter Your Skills</h2>
+            <p>List your technical skills and we'll find matching job opportunities.</p>
+
+            <form id="jobs-form">
+                <div class="form-group">
+                    <label for="skills">Your Skills *</label>
+                    <textarea id="skills" required rows="4" placeholder="List your skills (comma-separated)
+e.g., JavaScript, React, Node.js, Python, SQL, HTML, CSS, Git
+
+The more skills you list, the better the matching will be!"></textarea>
+                </div>
+
+                <button type="submit" class="btn" id="match-btn" data-original-text="🔍 Find Jobs">
+                    🔍 Find Jobs
+                </button>
+            </form>
+        </div>
+
+        <div id="results-section" style="display: none;">
+            <div class="card">
+                <h2>🎯 Matching Jobs</h2>
+                <p id="results-summary">Found 0 matching jobs based on your skills.</p>
+
+                <div id="jobs-list" class="jobs-list">
+                    <!-- Job results will be populated here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 SmartHire AI - Simple Resume Builder</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Job Matcher specific JavaScript
+        document.getElementById('jobs-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const matchBtn = document.getElementById('match-btn');
+            setLoading(matchBtn, true);
+
+            try {
+                const skills = document.getElementById('skills').value;
+
+                const result = await apiRequest('/match-jobs', { skills });
+
+                // Display results summary
+                document.getElementById('results-summary').textContent =
+                    `Found ${result.jobs.length} matching job${result.jobs.length !== 1 ? 's' : ''} based on your skills.`;
+
+                // Display jobs
+                const jobsList = document.getElementById('jobs-list');
+                jobsList.innerHTML = '';
+
+                if (result.jobs.length === 0) {
+                    jobsList.innerHTML = '<p style="text-align: center; color: var(--text-color);">No matching jobs found. Try adding more skills or different keywords.</p>';
+                } else {
+                    result.jobs.forEach(job => {
+                        const jobCard = document.createElement('div');
+                        jobCard.className = 'job-card';
+
+                        jobCard.innerHTML = `
+                            <div class="job-header">
+                                <div>
+                                    <div class="job-title">${job.title}</div>
+                                    <div class="job-company">${job.company}</div>
+                                </div>
+                                <div class="match-score">${job.matchScore}% Match</div>
+                            </div>
+
+                            <div class="job-description">${job.description}</div>
+
+                            <div class="skills-section">
+                                <strong>📌 Required Skills:</strong>
+                                ${job.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                            </div>
+
+                            ${job.matchedSkills.length > 0 ? `
+                            <div class="skills-section">
+                                <strong>✅ Your Matching Skills:</strong>
+                                ${job.matchedSkills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                            </div>
+                            ` : ''}
+
+                            ${job.missingSkills.length > 0 ? `
+                            <div class="skills-section">
+                                <strong>🎓 Skills to Learn:</strong>
+                                ${job.missingSkills.map(skill => `<span class="skill-tag missing-skill">${skill}</span>`).join('')}
+                            </div>
+                            ` : ''}
+
+                            <div style="margin-top: 1rem;">
+                                ${job.salary ? `<p><strong>💰 Salary:</strong> ${job.salary}</p>` : ''}
+                                ${job.location ? `<p><strong>📍 Location:</strong> ${job.location}</p>` : ''}
+                            </div>
+
+                            <button class="btn" style="margin-top: 1rem;" onclick="alert('Application feature coming soon!')">Apply Now</button>
+                        `;
+
+                        jobsList.appendChild(jobCard);
+                    });
+                }
+
+                // Show results
+                document.getElementById('results-section').style.display = 'block';
+
+                // Scroll to results
+                document.getElementById('results-section').scrollIntoView({ behavior: 'smooth' });
+
+                showMessage(`Found ${result.jobs.length} matching jobs!`, 'success');
+
+            } catch (error) {
+                showMessage(error.message, 'error');
+            } finally {
+                setLoading(matchBtn, false);
+            }
+        });
+    </script>
+</body>
+</html>

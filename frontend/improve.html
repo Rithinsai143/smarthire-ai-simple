@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Improver - SmartHire AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button id="theme-toggle" class="theme-toggle" title="Toggle Dark Mode">🌙</button>
+
+    <header>
+        <div class="container">
+            <h1>🤖 Resume Improver</h1>
+            <p>Get AI-powered suggestions to enhance your resume</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="resume.html">Resume Builder</a></li>
+                <li><a href="improve.html">Resume Improver</a></li>
+                <li><a href="jobs.html">Job Matcher</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container main-content">
+        <div class="card">
+            <h2>Paste Your Resume Text</h2>
+            <p>Copy and paste your resume content below to get personalized improvement suggestions.</p>
+
+            <form id="improve-form">
+                <div class="form-group">
+                    <label for="resume-text">Resume Text *</label>
+                    <textarea id="resume-text" required rows="10" placeholder="Paste your resume here...
+
+Example:
+John Doe
+john@example.com | (555) 123-4567
+
+PROFESSIONAL SUMMARY
+Experienced software developer with 5+ years...
+
+SKILLS
+JavaScript, React, Node.js, Python...
+
+EXPERIENCE
+Senior Developer at Tech Corp (2020-Present)
+- Led development of web applications...
+
+EDUCATION
+Bachelor's in Computer Science
+XYZ University, 2016-2020"></textarea>
+                </div>
+
+                <button type="submit" class="btn" id="improve-btn" data-original-text="✨ Get Suggestions">
+                    ✨ Get Suggestions
+                </button>
+            </form>
+        </div>
+
+        <div id="results-section" style="display: none;">
+            <div class="improvements-list">
+                <h2>📋 Improvement Suggestions</h2>
+                <p>Found <span id="improvements-count">0</span> areas for improvement:</p>
+                <ul id="suggestions-list">
+                    <!-- Suggestions will be populated here -->
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>🔍 Highlighted Resume</h2>
+                <p>Key skills and important sections are highlighted:</p>
+                <div id="highlighted-resume" class="highlighted-resume">
+                    <!-- Highlighted resume will be shown here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 SmartHire AI - Simple Resume Builder</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Resume Improver specific JavaScript
+        document.getElementById('improve-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const improveBtn = document.getElementById('improve-btn');
+            setLoading(improveBtn, true);
+
+            try {
+                const resumeText = document.getElementById('resume-text').value;
+
+                const result = await apiRequest('/improve-resume', { resumeText });
+
+                // Display suggestions
+                const suggestionsList = document.getElementById('suggestions-list');
+                suggestionsList.innerHTML = '';
+                result.suggestions.forEach(suggestion => {
+                    const li = document.createElement('li');
+                    li.textContent = suggestion;
+                    suggestionsList.appendChild(li);
+                });
+
+                // Update count
+                document.getElementById('improvements-count').textContent = result.improvements;
+
+                // Display highlighted resume
+                document.getElementById('highlighted-resume').innerHTML = result.highlightedResume;
+
+                // Show results
+                document.getElementById('results-section').style.display = 'block';
+
+                // Scroll to results
+                document.getElementById('results-section').scrollIntoView({ behavior: 'smooth' });
+
+                showMessage(`Found ${result.improvements} improvement suggestions!`, 'success');
+
+            } catch (error) {
+                showMessage(error.message, 'error');
+            } finally {
+                setLoading(improveBtn, false);
+            }
+        });
+    </script>
+</body>
+</html>
